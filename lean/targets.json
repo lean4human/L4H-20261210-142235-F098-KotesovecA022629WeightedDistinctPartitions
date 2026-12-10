@@ -24,6 +24,30 @@
           "value": "该猜想借助明确的比较函数刻画互异整数分拆加权计数的对数主导增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "The coefficient at zero is one. Lean’s total real functions define values even at initial exceptional indices, and the ordinary quotient agrees on a tail.",
+        "correspondence": {
+          "conclusion": "The target states that the real logarithm of the coefficient divided by the product of the square root of half of n and the difference between the natural logarithm of twice n and two converges to one.",
+          "correspondence": "The coefficient expression specifies the same weight, index and degree as the source. The normalization and limit value are literal after translation to real operations and Filter.Tendsto along the natural numbers.",
+          "definitions": "The nth natural coefficient of the locally finite formal product equals the coefficient of the finite polynomial product through n. Selecting one nonconstant term per chosen index gives the weighted distinct-partition interpretation.",
+          "hypotheses": "The index ranges over all natural numbers, with the constant coefficient fixed by the empty product. No analytic convergence assumption or positive-index premise is introduced into the Lean target.",
+          "reviewer": "site-review-_XSj-70-kR11YDUjNryfaP9jrtv46Ih_CLdi_vhKrpE",
+          "scope": "The proposition is only the A022629 conjecture. The other four OEIS entries use different exponents and named declarations, and the later family theorem has its own quantifier and proof.",
+          "source_statement": "The heading of OEIS A022629 defines the generating product, and its FORMULA entry dated May 8, 2018 asks whether the logarithm of the coefficient has the displayed ratio asymptotic."
+        },
+        "dependencies": "The target requires only Mathlib. The later Solution.lean imports the frozen Target and the pinned TrureTuring module. Server elaboration and proof CI are separate acceptance steps.",
+        "domains": "The sequence is natural-valued with natural indices. After coercion, the logarithms, square root, quotient and limit value are real.",
+        "evidence": {
+          "audit_sha256": "09ee4b8bebfce412ef6c6e89f48531adda137d011d6744cfc5f34c8cffdc3bfa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc8cd1e42802fa7ccfa4593a274ae383af1899404691be90d3d7962bd9e24b4a"
+        },
+        "nonvacuity": "For positive n the singleton partition has weight n. The comparison function has positive factors on a tail, so the ratio is an ordinary real quotient there.",
+        "preparer": "site-publication-b54ba3497db58e68a121d56823d64211e4a9d055",
+        "reviewer": "site-review-_XSj-70-kR11YDUjNryfaP9jrtv46Ih_CLdi_vhKrpE",
+        "source_sha256": "e12edbe568f2f09a3602e2b1f443f8187bb3f4c60bb88cbb51e8dbda0375a8cc",
+        "target_digest": "ba15ca8bf087b6a6d922727c4e3d9a343cc60f7045969152e04df129624faab9"
+      },
       "source": {
         "authors": [
           "Václav Kotěšovec"
@@ -34,7 +58,7 @@
         "revision": "b54ba3497db58e68a121d56823d64211e4a9d055",
         "sha256": "e12edbe568f2f09a3602e2b1f443f8187bb3f4c60bb88cbb51e8dbda0375a8cc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba15ca8bf087b6a6d922727c4e3d9a343cc60f7045969152e04df129624faab9"
     }
   }
