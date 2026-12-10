@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142235-F098-KotesovecA022629WeightedDistinctPartitions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n$, define the weighted distinct-partition count\n\n$$a(n)=[q^n]\\prod_{m\\ge1}(1+m q^m).$$\n\nEquivalently, $a(n)$ is the sum, over all partitions of $n$ into distinct positive parts, of the product of the parts. Is the following conjectured asymptotic relation true?\n\n$$\\lim_{n\\to\\infty}\\frac{\\log a(n)}{\\sqrt{n/2}\\,(\\log(2n)-2)}=1.$$",
+          "title": "Kotěšovec’s logarithmic asymptotic conjecture for weighted distinct partitions (OEIS A022629)",
+          "value": "The conjecture identifies the leading logarithmic growth of a weighted enumeration of strict integer partitions, using an explicit comparison function."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$，定义互异分拆的加权计数\n\n$$a(n)=[q^n]\\prod_{m\\ge1}(1+m q^m).$$\n\n等价地，$a(n)$ 是 $n$ 的所有由互异正整数构成的分拆中，各分拆的各部件乘积之和。下列渐近猜想是否成立？\n\n$$\\lim_{n\\to\\infty}\\frac{\\log a(n)}{\\sqrt{n/2}\\,(\\log(2n)-2)}=1.$$",
+          "title": "Kotěšovec 关于互异分拆加权计数的对数渐近猜想（OEIS A022629）",
+          "value": "该猜想借助明确的比较函数刻画互异整数分拆加权计数的对数主导增长率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Václav Kotěšovec"
+        ],
+        "locator": "OEIS A022629, heading “Expansion of Product_{m>=1} (1 + m*q^m).”, OFFSET 0,3, and FORMULA, “Conjecture: log(a(n)) ~ sqrt(n/2) * (log(2*n) - 2).”, attributed to Vaclav Kotesovec, May 08 2018.",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane is credited as the sequence author. Václav Kotěšovec proposed the logarithmic asymptotic on May 8, 2018. The cited TrureTuring declaration proves the exact natural-index ratio limit for the original sequence. The entry also lists a November 25, 2026 Zenodo work by Le Duy Phuc on the conjecture and a saddle-point formula. Its results and priority have yet to be independently assessed.",
+        "revision": "b54ba3497db58e68a121d56823d64211e4a9d055",
+        "sha256": "e12edbe568f2f09a3602e2b1f443f8187bb3f4c60bb88cbb51e8dbda0375a8cc"
+      },
+      "state": "preparing",
+      "target_digest": "ba15ca8bf087b6a6d922727c4e3d9a343cc60f7045969152e04df129624faab9"
+    }
+  }
 }
