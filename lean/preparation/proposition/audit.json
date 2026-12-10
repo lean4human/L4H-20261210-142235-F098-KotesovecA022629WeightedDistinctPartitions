@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound is one, so no degree-zero part is introduced. At zero the finite product is the polynomial one.",
+      "clause": "generating-product",
+      "conclusion": "The Lean function returns the nth coefficient of the source product. Each factor has constant term one and a degree-k term of weight k.",
+      "definitions": "The formal coefficient of degree n is represented by a polynomial coefficient over the natural numbers. Polynomial.C embeds the weight k to the first power.",
+      "dependencies": "The target uses Mathlib polynomial coefficients, constant embedding and finite products. No result from TrureTuring is needed to state the definition.",
+      "hypotheses": "No analytic convergence or nonzero input is assumed. The formal infinite product is locally finite in each coefficient degree.",
+      "nonvacuity": "This is a specified coefficient sequence for every natural input. The empty choice yields the constant coefficient, and singleton parts contribute for positive inputs.",
+      "quantifiers": "The definition is for every natural number n. The product ranges over positive integer part sizes, with no multiplicity parameter.",
+      "scope_and_credit": "The generating product is the heading of OEIS A022629. The entry credits Sloane for the sequence and Kotěšovec for the later conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chosen subset is empty at n equal to zero, and its weight is one. At positive n the part of size n is an allowed singleton.",
+      "clause": "distinct-partition-weights",
+      "conclusion": "Extracting the coefficient sums the weights over those subsets with total degree n. This gives the weighted partition interpretation of the same sequence.",
+      "definitions": "Selecting a nonconstant term contributes degree k and coefficient k. A selected subset therefore contributes the product of its part sizes.",
+      "dependencies": "This interpretation follows from distributive expansion over natural coefficients, with the degree of a monomial product given by the sum of selected degrees.",
+      "hypotheses": "All parts are positive and distinct. Repeated parts cannot arise because each part size has exactly one binomial factor.",
+      "nonvacuity": "The singleton partition of every positive n contributes weight n. The source example at six illustrates summing four products to obtain twenty-five.",
+      "quantifiers": "For a fixed n, expand over choices of a subset of positive part sizes whose sum is n. Every such subset can contribute once.",
+      "scope_and_credit": "Vladeta Jovovic recorded the weighted distinct-part interpretation in the A022629 comments. It is the interpretation of Sloane’s sequence used by Kotěšovec.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With n equal to zero the interval is empty. For positive n the degree-n term of the endpoint factor is retained.",
+      "clause": "finite-truncation",
+      "conclusion": "Omitted factors leave the nth coefficient unchanged. The finite product includes the endpoint n whenever n is positive.",
+      "definitions": "Finset.Icc 1 n contains precisely the positive natural indices at most n. The coefficient is extracted after multiplying those factors.",
+      "dependencies": "The reduction uses local finiteness by degree and the coefficient operation in Mathlib. No estimate at infinity is required for this definition.",
+      "hypotheses": "The omitted factors have constant term one and a nonconstant term of degree greater than n. All monomial degrees are nonnegative.",
+      "nonvacuity": "A finite interval always exists for a natural index. The endpoint factor can change the coefficient at positive n, so an exclusive endpoint would be wrong.",
+      "quantifiers": "For each fixed natural n, every factor indexed strictly above n can be dropped when computing the degree-n coefficient.",
+      "scope_and_credit": "Truncation is the finite Lean representation of the OEIS product, without changing the source sequence or asserting convergence of a numerical product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index remains in the domain even though the limiting quotient is judged only at large indices.",
+      "clause": "zero-index",
+      "conclusion": "The finite Lean expression at zero has coefficient one, matching the first term of the source sequence and the empty partition convention.",
+      "definitions": "At zero, the closed natural interval from one to zero is empty. Its product is one and the constant coefficient of one is one.",
+      "dependencies": "The case uses only the standard natural interval, finite-product identity and polynomial coefficient conventions provided by Mathlib.",
+      "hypotheses": "There is no positive-index hypothesis on the sequence definition. The empty product uses the multiplicative identity over natural polynomials.",
+      "nonvacuity": "The zero-index coefficient is fixed and nonzero. It is represented by the single empty choice, with weight one.",
+      "quantifiers": "The coefficient sequence is defined on all natural indices, including the zero index given by the OEIS offset.",
+      "scope_and_credit": "OEIS A022629 starts at zero and the frozen README makes the corresponding empty-product convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real operations in Lean are total, so no separate domain condition at zero is necessary. Initial values do not affect a limit atTop.",
+      "clause": "positive-ratio-limit",
+      "conclusion": "The logarithm of the coefficient divided by the stated comparison function tends to the real number one. This is the positive proposition for the source asymptotic.",
+      "definitions": "The numerator is the natural logarithm of the natural coefficient coerced to the reals. The denominator is the real square root of n divided by two, with the division inside the square root, times the natural logarithm of twice n minus two.",
+      "dependencies": "The frozen target uses Mathlib limits and real functions. The separate solution cites the full fixed TrureTuring result after unfolding identical definitions.",
+      "hypotheses": "No positivity, rate estimate or comparison theorem is imposed as a premise of the proposition. The normalization is nonzero on a tail.",
+      "nonvacuity": "The coefficient is positive at every positive natural index by the singleton partition, and the real comparison function is eventually positive.",
+      "quantifiers": "The limit is along the atTop filter on all naturals. It has no restricted subsequence or quantification over a weight exponent.",
+      "scope_and_credit": "Kotěšovec posed this exact ratio conjecture in the 2018 OEIS FORMULA entry. The later TrureTuring result proves this precise exponent-one claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero, the real square-root factor vanishes. Any initial exceptional values from totalized operations are immaterial to the tail limit.",
+      "clause": "eventual-domain-and-all-indices",
+      "conclusion": "The total Lean quotient agrees on a tail with the ordinary real quotient. It therefore represents the same asymptotic relation as the OEIS formula.",
+      "definitions": "Real.log is the natural logarithm on positive reals, and Lean real division is total. Filter.atTop expresses ordinary convergence along the natural indices.",
+      "dependencies": "The correspondence uses Mathlib’s natural-to-real coercion and the definitions of real logarithm, real division and the atTop filter.",
+      "hypotheses": "The target assumes no extra premise. The singleton partition gives positive coefficients and both denominator factors are positive for sufficiently large natural n.",
+      "nonvacuity": "Every tail contains arbitrarily large natural numbers with positive coefficients and positive normalization. The domain agreement does not depend on a limiting claim.",
+      "quantifiers": "Every sufficiently large natural index is in the tail of interest. No parity, congruence or other subsequence restriction is present.",
+      "scope_and_credit": "The source comparison is a ratio asymptotic for the exponent-one sequence. It gives no finer additive term, coefficient prefactor or variable-exponent assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc8cd1e42802fa7ccfa4593a274ae383af1899404691be90d3d7962bd9e24b4a",
+  "repository": "lean4human/L4H-20261210-142235-F098-KotesovecA022629WeightedDistinctPartitions",
+  "reviewer_operation": "site-review-_XSj-70-kR11YDUjNryfaP9jrtv46Ih_CLdi_vhKrpE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS heading, offset, distinct-partition interpretation and dated conjecture account for the complete exponent-one claim. The frozen clauses cover the coefficient definition and equivalent weighted sum, finite truncation, zero index, the exact limiting quotient and the eventual domain. The related entries and the later family theorem are separate statements. The original entry records the conjecture and a link to later work without giving a complete proof on that page.",
+  "source_digest": "e12edbe568f2f09a3602e2b1f443f8187bb3f4c60bb88cbb51e8dbda0375a8cc",
+  "target_id": "proposition"
+}
