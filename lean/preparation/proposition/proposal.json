@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, define the weighted distinct-partition count\n\n$$a(n)=[q^n]\\prod_{m\\ge1}(1+m q^m).$$",
+      "id": "generating-product",
+      "lean_fragment": "noncomputable def kotesovecA022629Coeff (n : ℕ) : ℕ :=\n  (∏ k ∈ Finset.Icc 1 n,\n    (1 + Polynomial.C (k ^ 1) * Polynomial.X ^ k : Polynomial ℕ)).coeff n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, $a(n)$ is the sum, over all partitions of $n$ into distinct positive parts, of the product of the parts.",
+      "id": "distinct-partition-weights",
+      "lean_fragment": "noncomputable def kotesovecA022629Coeff (n : ℕ) : ℕ :=\n  (∏ k ∈ Finset.Icc 1 n,\n    (1 + Polynomial.C (k ^ 1) * Polynomial.X ^ k : Polynomial ℕ)).coeff n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient is taken in the formal power series over the natural numbers. Factors with $m>n$ cannot change the coefficient of $q^n$, so the defining product may be truncated at $m=n$.",
+      "id": "finite-truncation",
+      "lean_fragment": "noncomputable def kotesovecA022629Coeff (n : ℕ) : ℕ :=\n  (∏ k ∈ Finset.Icc 1 n,\n    (1 + Polynomial.C (k ^ 1) * Polynomial.X ^ k : Polynomial ℕ)).coeff n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence includes $a(0)=1$, with the empty product equal to 1.",
+      "id": "zero-index",
+      "lean_fragment": "noncomputable def kotesovecA022629Coeff (n : ℕ) : ℕ :=\n  (∏ k ∈ Finset.Icc 1 n,\n    (1 + Polynomial.C (k ^ 1) * Polynomial.X ^ k : Polynomial ℕ)).coeff n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following conjectured asymptotic relation true?\n\n$$\\lim_{n\\to\\infty}\\frac{\\log a(n)}{\\sqrt{n/2}\\,(\\log(2n)-2)}=1.$$",
+      "id": "positive-ratio-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ => Real.log (kotesovecA022629Coeff n : ℝ) /\n      (Real.sqrt ((n : ℝ) / 2) * (Real.log (2 * (n : ℝ)) - 2)))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The limit is through all natural indices tending to infinity, and $\\log$ is the natural logarithm. Lean uses the total real logarithm and division, which agree with the indicated quotient for all sufficiently large $n$.",
+      "id": "eventual-domain-and-all-indices",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ => Real.log (kotesovecA022629Coeff n : ℝ) /\n      (Real.sqrt ((n : ℝ) / 2) * (Real.log (2 * (n : ℝ)) - 2)))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b54ba3497db58e68a121d56823d64211e4a9d055",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target encodes the exact ratio limit using finite polynomial coefficients, a real quotient and the natural-index limit.",
+      "credit": "Sloane is credited for the OEIS sequence, and Kotěšovec posed its logarithmic conjecture in 2018. The later exact formal proof is the fixed TrureTuring declaration.",
+      "motivation": "The logarithmic limit describes the leading growth of a sequence that counts distinct-part partitions with each partition weighted by the product of its parts.",
+      "statement": "For each natural number $n$, define the weighted distinct-partition count\n\n$$a(n)=[q^n]\\prod_{m\\ge1}(1+m q^m).$$\n\nEquivalently, $a(n)$ is the sum, over all partitions of $n$ into distinct positive parts, of the product of the parts. Is the following conjectured asymptotic relation true?\n\n$$\\lim_{n\\to\\infty}\\frac{\\log a(n)}{\\sqrt{n/2}\\,(\\log(2n)-2)}=1.$$",
+      "title": "Kotěšovec’s logarithmic asymptotic conjecture for weighted distinct partitions (OEIS A022629)"
+    },
+    "zh": {
+      "contribution": "冻结目标用有限多项式表示原序列的系数，并以沿全部自然数下标的实数商极限刻画原猜想。",
+      "credit": "该数列在 OEIS 中署名 N. J. A. Sloane。Václav Kotěšovec 于 2018 年提出对数渐近猜想，后续的完整形式化结果来自固定提交中的 TrureTuring 定理。",
+      "motivation": "对每个互异分拆取部件的乘积作为权重。所问的对数极限给出这个加权数列的主导增长率。",
+      "statement": "对每个自然数 $n$，定义互异分拆的加权计数\n\n$$a(n)=[q^n]\\prod_{m\\ge1}(1+m q^m).$$\n\n等价地，$a(n)$ 是 $n$ 的所有由互异正整数构成的分拆中，各分拆的各部件乘积之和。下列渐近猜想是否成立？\n\n$$\\lim_{n\\to\\infty}\\frac{\\log a(n)}{\\sqrt{n/2}\\,(\\log(2n)-2)}=1.$$",
+      "title": "Kotěšovec 关于互异分拆加权计数的对数渐近猜想（OEIS A022629）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142235-F098-KotesovecA022629WeightedDistinctPartitions",
+  "review_scope": {
+    "boundary_cases": "The coefficient at zero is one. Lean’s total real functions define values even at initial exceptional indices, and the ordinary quotient agrees on a tail.",
+    "correspondence": {
+      "conclusion": "The target states that the real logarithm of the coefficient divided by the product of the square root of half of n and the difference between the natural logarithm of twice n and two converges to one.",
+      "correspondence": "The coefficient expression specifies the same weight, index and degree as the source. The normalization and limit value are literal after translation to real operations and Filter.Tendsto along the natural numbers.",
+      "definitions": "The nth natural coefficient of the locally finite formal product equals the coefficient of the finite polynomial product through n. Selecting one nonconstant term per chosen index gives the weighted distinct-partition interpretation.",
+      "hypotheses": "The index ranges over all natural numbers, with the constant coefficient fixed by the empty product. No analytic convergence assumption or positive-index premise is introduced into the Lean target.",
+      "reviewer": "site-review-_XSj-70-kR11YDUjNryfaP9jrtv46Ih_CLdi_vhKrpE",
+      "scope": "The proposition is only the A022629 conjecture. The other four OEIS entries use different exponents and named declarations, and the later family theorem has its own quantifier and proof.",
+      "source_statement": "The heading of OEIS A022629 defines the generating product, and its FORMULA entry dated May 8, 2018 asks whether the logarithm of the coefficient has the displayed ratio asymptotic."
+    },
+    "dependencies": "The target requires only Mathlib. The later Solution.lean imports the frozen Target and the pinned TrureTuring module. Server elaboration and proof CI are separate acceptance steps.",
+    "domains": "The sequence is natural-valued with natural indices. After coercion, the logarithms, square root, quotient and limit value are real.",
+    "nonvacuity": "For positive n the singleton partition has weight n. The comparison function has positive factors on a tail, so the ratio is an ordinary real quotient there.",
+    "preparer": "site-publication-b54ba3497db58e68a121d56823d64211e4a9d055",
+    "reviewer": "site-review-_XSj-70-kR11YDUjNryfaP9jrtv46Ih_CLdi_vhKrpE",
+    "source_sha256": "e12edbe568f2f09a3602e2b1f443f8187bb3f4c60bb88cbb51e8dbda0375a8cc",
+    "target_digest": "ba15ca8bf087b6a6d922727c4e3d9a343cc60f7045969152e04df129624faab9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Václav Kotěšovec"
+    ],
+    "locator": "OEIS A022629, heading “Expansion of Product_{m>=1} (1 + m*q^m).”, OFFSET 0,3, and FORMULA, “Conjecture: log(a(n)) ~ sqrt(n/2) * (log(2*n) - 2).”, attributed to Vaclav Kotesovec, May 08 2018.",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane is credited as the sequence author. Václav Kotěšovec proposed the logarithmic asymptotic on May 8, 2018. The cited TrureTuring declaration proves the exact natural-index ratio limit for the original sequence. The entry also lists a November 25, 2026 Zenodo work by Le Duy Phuc on the conjecture and a saddle-point formula. Its results and priority have yet to be independently assessed.",
+    "revision": "b54ba3497db58e68a121d56823d64211e4a9d055",
+    "sha256": "e12edbe568f2f09a3602e2b1f443f8187bb3f4c60bb88cbb51e8dbda0375a8cc"
+  },
+  "source_digest": "e12edbe568f2f09a3602e2b1f443f8187bb3f4c60bb88cbb51e8dbda0375a8cc",
+  "sources": {
+    "README.md": {
+      "sha256": "e12edbe568f2f09a3602e2b1f443f8187bb3f4c60bb88cbb51e8dbda0375a8cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\nopen Filter\n\nnoncomputable def kotesovecA022629Coeff (n : ℕ) : ℕ :=\n  (∏ k ∈ Finset.Icc 1 n,\n    (1 + Polynomial.C (k ^ 1) * Polynomial.X ^ k : Polynomial ℕ)).coeff n\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ => Real.log (kotesovecA022629Coeff n : ℝ) /\n      (Real.sqrt ((n : ℝ) / 2) * (Real.log (2 * (n : ℝ)) - 2)))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "ba15ca8bf087b6a6d922727c4e3d9a343cc60f7045969152e04df129624faab9"
+  },
+  "target_id": "proposition"
+}
